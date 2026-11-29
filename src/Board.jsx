@@ -1,4 +1,3 @@
-import { useState } from "react";
 
 function Square({ value, onSquareClick }) {
   return (
@@ -8,9 +7,7 @@ function Square({ value, onSquareClick }) {
   );
 }
 
-export default function Board() {
-  const [squares, setSquares] = useState(Array(9).fill(null));
-  const [xTurn, setXTurn] = useState(true);
+export default function Board({xTurn, squares, onClick}) {
 
   function handleClick(i) {
     if (squares[i] || calculateWinner(squares)) {
@@ -19,8 +16,7 @@ export default function Board() {
     const modifiedSquares = squares.slice();
 
     modifiedSquares[i] = xTurn ? "X" : "O";
-    setXTurn(!xTurn);
-    setSquares(modifiedSquares);
+    onClick(modifiedSquares);
   }
 
   const winner = calculateWinner(squares);
