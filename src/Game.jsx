@@ -4,15 +4,19 @@ import { Board } from "./Board";
 const Game = () => {
   const [xTurn, setXTurn] = useState(true);
   const [history, setHistory] = useState([Array(9).fill(null)]);
-  const currentSqs = history[history.length - 1];
+  const [currentMove, setCurrentMove] = useState(0);
+  const currentSqs = history[currentMove];
 
   function handlePlay(nextSqs) {
-    setHistory([...history, nextSqs]);
+    const newHistory = [...history.slice(0, currentMove + 1), nextSqs];
+    setHistory(newHistory);
+    setCurrentMove(newHistory.length - 1);
     setXTurn(!xTurn);
   }
 
   function jumpTo(nextMove) {
-    // 할일
+    setCurrentMove(nextMove);
+    setXTurn(nextMove % 2 === 0);
   }
 
   const moves = history.map((squares, move) => {
