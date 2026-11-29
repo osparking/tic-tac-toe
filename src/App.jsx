@@ -10,10 +10,13 @@ function Square({value, onSquareClick}) {
 
 export default function Board() {
   const [squares, setSquares] = useState(Array(9).fill(null));
+  const [xTurn, setXTurn] = useState(true);
 
   function handleClick(i) {
     const modifiedSquares = squares.slice();
-    modifiedSquares[i] = 'X';
+    
+    modifiedSquares[i] = xTurn ? 'X' : 'O';
+    setXTurn(!xTurn)
     setSquares(modifiedSquares);
   }
 
