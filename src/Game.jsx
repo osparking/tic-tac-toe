@@ -11,13 +11,31 @@ const Game = () => {
     setXTurn(!xTurn);
   }
 
+  function jumpTo(nextMove) {
+    // 할일
+  }
+
+  const moves = history.map((squares, move) => {
+    let description;
+
+    if (move > 0) {
+        description = '이동할 번호 #' + move;
+    } else {
+        description = '게임 시작 지점';
+    }
+    return (
+        <li>
+            <button onClick={() => jumpTo(move)}>{description}</button>
+        </li>
+    )
+  })
   return (
     <div className="game">
       <div className="game-board">
         <Board xTurn={xTurn} squares={currentSqs} handlePlay={handlePlay} />
       </div>
       <div className="game-info">
-        <ol>{/*TODO*/}</ol>
+        <ol>{moves}</ol>
       </div>
     </div>
   );
