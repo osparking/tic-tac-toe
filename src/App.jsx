@@ -1,6 +1,7 @@
 import { useState } from "react";
+import calculateWinner from "./utilities";
 
-function Square({value, onSquareClick}) {
+function Square({ value, onSquareClick }) {
   return (
     <button className="square" onClick={onSquareClick}>
       {value}
@@ -11,20 +12,33 @@ function Square({value, onSquareClick}) {
 export default function Board() {
   const [squares, setSquares] = useState(Array(9).fill(null));
   const [xTurn, setXTurn] = useState(true);
+  function getStatus(xTurn) {
+    return "다음 선수: " + (xTurn ? "X" : "O");
+  }
+  const [status, setStatus] = useState(getStatus(xTurn));
+  const [winner, setWinner] = useState(null);
 
   function handleClick(i) {
-    if (squares[i]) {
+    if (squares[i] || winner) {
       return;
     }
     const modifiedSquares = squares.slice();
 
-    modifiedSquares[i] = xTurn ? 'X' : 'O';
-    setXTurn(!xTurn)
+    modifiedSquares[i] = xTurn ? "X" : "O";
+    setXTurn(!xTurn);
+    setStatus(getStatus(!xTurn));
     setSquares(modifiedSquares);
+    
+    const newWinner = calculateWinner(modifiedSquares);
+    setWinner(newWinner);
+    if (newWinner) {
+      setStatus("승자: " + newWinner);
+    }
   }
 
   return (
     <>
+      <div>{status}</div>
       <div className="board-row">
         <Square value={squares[0]} onSquareClick={() => handleClick(0)} />
         <Square value={squares[1]} onSquareClick={() => handleClick(1)} />
