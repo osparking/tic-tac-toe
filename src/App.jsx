@@ -13,8 +13,11 @@ export default function Board() {
   const [xTurn, setXTurn] = useState(true);
 
   function handleClick(i) {
+    if (squares[i]) {
+      return;
+    }
     const modifiedSquares = squares.slice();
-    
+
     modifiedSquares[i] = xTurn ? 'X' : 'O';
     setXTurn(!xTurn)
     setSquares(modifiedSquares);
