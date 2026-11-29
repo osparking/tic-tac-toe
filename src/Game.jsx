@@ -24,7 +24,7 @@ const Game = () => {
         description = '게임 시작 지점';
     }
     return (
-        <li>
+        <li key={move}>
             <button onClick={() => jumpTo(move)}>{description}</button>
         </li>
     )
