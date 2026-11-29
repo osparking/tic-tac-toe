@@ -9,9 +9,7 @@ function Square({ value, onSquareClick }) {
   );
 }
 
-export function Board() {
-  const [squares, setSquares] = useState(Array(9).fill(null));
-  const [xTurn, setXTurn] = useState(true);
+export function Board({ xTurn, squares, handlePlay }) {
   function getStatus(xTurn) {
     return "다음 선수: " + (xTurn ? "X" : "O");
   }
@@ -25,10 +23,9 @@ export function Board() {
     const modifiedSquares = squares.slice();
 
     modifiedSquares[i] = xTurn ? "X" : "O";
-    setXTurn(!xTurn);
     setStatus(getStatus(!xTurn));
-    setSquares(modifiedSquares);
-    
+    handlePlay(modifiedSquares);
+
     const newWinner = calculateWinner(modifiedSquares);
     setWinner(newWinner);
     if (newWinner) {
